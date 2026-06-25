@@ -1,0 +1,5 @@
+Phoenix Test Document
+
+Project Phoenix uses FastAPI as the backend framework.
+The vector database is ChromaDB.
+Ollama provides local LLM inference.

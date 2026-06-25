@@ -1,0 +1,2 @@
+Python was created by Guido van Rossum.
+Python first appeared in 1991.

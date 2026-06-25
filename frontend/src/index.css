@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #0D0D0F;
+    color: #F0F0F5;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2A2A35;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3A3A45;
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(255, 107, 53, 0.3);
+    color: #F0F0F5;
+  }
+}
+
+@layer components {
+  /* Streaming cursor */
+  .cursor-blink::after {
+    content: '▋';
+    animation: blink 1s step-end infinite;
+    color: #FF6B35;
+    margin-left: 1px;
+  }
+
+  /* Glow on active agent accent */
+  .phoenix-glow {
+    box-shadow: 0 0 12px rgba(255, 107, 53, 0.4);
+  }
+
+  /* Code block overrides */
+  pre {
+    margin: 0 !important;
+  }
+
+  /* Prose markdown styling */
+  .markdown-body {
+    line-height: 1.7;
+  }
+  .markdown-body p { margin: 0.5em 0; }
+  .markdown-body ul, .markdown-body ol { padding-left: 1.5em; margin: 0.5em 0; }
+  .markdown-body li { margin: 0.25em 0; }
+  .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+    font-weight: 600;
+    margin: 1em 0 0.5em;
+    color: #F0F0F5;
+  }
+  .markdown-body h1 { font-size: 1.4em; }
+  .markdown-body h2 { font-size: 1.2em; }
+  .markdown-body h3 { font-size: 1.05em; }
+  .markdown-body strong { color: #F0F0F5; font-weight: 600; }
+  .markdown-body em { color: #C0C0D0; }
+  .markdown-body blockquote {
+    border-left: 3px solid #FF6B35;
+    padding-left: 1em;
+    margin: 0.5em 0;
+    color: #8888A0;
+  }
+  .markdown-body a {
+    color: #FF6B35;
+    text-decoration: none;
+  }
+  .markdown-body a:hover {
+    text-decoration: underline;
+  }
+  .markdown-body code:not(pre code) {
+    background: #2A2A35;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    color: #FFB347;
+  }
+  .markdown-body table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.75em 0;
+    font-size: 0.9em;
+  }
+  .markdown-body th {
+    background: #1A1A1F;
+    padding: 0.5em 0.75em;
+    text-align: left;
+    font-weight: 600;
+    border: 1px solid #2A2A35;
+  }
+  .markdown-body td {
+    padding: 0.5em 0.75em;
+    border: 1px solid #2A2A35;
+  }
+  .markdown-body tr:nth-child(even) td {
+    background: rgba(255,255,255,0.02);
+  }
+  .markdown-body hr {
+    border: none;
+    border-top: 1px solid #2A2A35;
+    margin: 1em 0;
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
